@@ -27,7 +27,6 @@ print(df.info())
 print("\nFirst five rows:")
 print(df.head())
 
-# Convert purchase timestamp to datetime
 if "order_purchase_timestamp" in df.columns:
     df["order_purchase_timestamp"] = pd.to_datetime(
         df["order_purchase_timestamp"],
@@ -64,7 +63,6 @@ if (
         - df["order_estimated_delivery_date"]
     ).dt.total_seconds() / (24 * 60 * 60)
 
-# Create is_late if it does not already exist
 if "is_late" not in df.columns and "delay_days" in df.columns:
     df["is_late"] = (df["delay_days"] > 0).astype(int)
 
@@ -289,8 +287,7 @@ if (
         ["freight_value", "delivery_days"]
     ].dropna()
 
-    # Limit plotted observations only for readability.
-    # The original dataframe is not modified.
+    
     if len(relationship_data) > 5000:
         relationship_data = relationship_data.sample(
             5000,
@@ -398,23 +395,3 @@ if len(correlation_columns) >= 2:
 print("\n" + "=" * 60)
 print("EDA COMPLETED")
 print("=" * 60)
-
-print("""
-The Week 3 visualization script has completed the following tasks:
-
-1. Loaded the cleaned logistics dataset.
-2. Displayed descriptive statistics.
-3. Visualized delivery-time distribution.
-4. Visualized freight-cost distribution.
-5. Created a delivery-time box plot.
-6. Analyzed monthly order volume.
-7. Analyzed average delivery time over time.
-8. Compared order volume across states.
-9. Compared late-delivery rates across states.
-10. Examined freight cost vs delivery time.
-11. Examined order value vs freight cost.
-12. Created a correlation heatmap.
-
-The generated PNG files can be added to the Week-3 GitHub folder
-if screenshots/visualization outputs are required for submission.
-""")
